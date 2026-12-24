@@ -1,0 +1,185 @@
+.chat {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  background: linear-gradient(#cfcdf0 0%, #f3d3e4 30%, #ffeeda 50%);
+  font-family: "Mali", "Thonburi", sans-serif;
+  letter-spacing: 0;
+}
+
+.chat-sea {
+  position: absolute;
+  inset: 48% 0 0;
+  overflow: hidden;
+  background: linear-gradient(#86bfd2 0%, #a5d6d9 38%, #cdeae0 70%, #fbe3d6 100%);
+}
+
+.chat-sea canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.chat-wave {
+  position: absolute;
+  left: 0;
+  width: max(200%, 1800px);
+  height: 70px;
+  fill: rgb(255 255 255 / 0.42);
+  mask-image: linear-gradient(#000 35%, #0000);
+  animation: chat-drift 14s linear infinite;
+}
+
+.chat-wave-1 { top: 22%; height: 40px; }
+.chat-wave-2 { top: 48%; animation-duration: 10s; animation-direction: reverse; }
+.chat-wave-3 { bottom: 0; height: 100px; fill: rgb(255 255 255 / 0.7); animation-duration: 8s; }
+
+/* 1 ลูกคลื่น = 360 จาก 2880 หน่วย = 12.5% จึงวนต่อกันสนิท */
+@keyframes chat-drift {
+  to { transform: translateX(-12.5%); }
+}
+
+.chat-floater {
+  position: absolute;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px rgb(31 42 92 / 0.18));
+  animation: chat-float 6s ease-in-out infinite;
+}
+
+@keyframes chat-float {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-22px) rotate(12deg); }
+}
+
+.chat-column {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 0 18px;
+  box-sizing: border-box;
+}
+
+.chat-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 84px 0 16px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(#0000 0, #0000 40px, #000 84px);
+}
+
+.bubble {
+  max-width: 86%;
+  margin: 0;
+  padding: 9px 18px;
+  box-sizing: border-box;
+  border-radius: 20px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: left;
+  box-shadow: 0 3px 8px rgb(31 42 92 / 0.16);
+  animation: chat-pop 0.38s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.bubble-first {
+  margin-top: 12px;
+}
+
+.bubble-us {
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+  background: #1f2a5c;
+  color: #fff4e0;
+  transform-origin: 0 100%;
+}
+
+.bubble-you {
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+  background: #fff;
+  color: #1f2a5c;
+  transform-origin: 100% 100%;
+}
+
+@keyframes chat-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.6); }
+}
+
+.bubble-typing {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 48px;
+}
+
+.bubble-typing i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: chat-dot 0.9s ease-in-out infinite;
+}
+
+.bubble-typing i:nth-child(2) { animation-delay: 0.15s; }
+.bubble-typing i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes chat-dot {
+  0%, 60%, 100% { transform: none; opacity: 0.5; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* จองที่ไว้ตลอด แชตจะได้ไม่กระโดดตอนปุ่มขึ้น */
+.chat-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 112px;
+  padding: 8px 0 max(28px, env(safe-area-inset-bottom));
+}
+
+.chat-choices button {
+  min-height: 50px;
+  padding: 8px 22px;
+  border: 0;
+  border-radius: 16px;
+  background: #e2483d;
+  box-shadow: 0 5px 0 #9e2b25, 0 10px 18px rgb(31 42 92 / 0.2);
+  font: 600 19px / 1.6 "Mali", "Thonburi", sans-serif;
+  letter-spacing: 0;
+  color: #fff;
+  cursor: pointer;
+  animation: chat-pop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.chat-choices button:active {
+  translate: 0 3px;
+  box-shadow: 0 2px 0 #9e2b25;
+}
+
+.chat-choices button:focus-visible {
+  outline: 3px solid #1f2a5c;
+  outline-offset: 4px;
+}
+
+@media (max-height: 500px) {
+  .chat-list { padding-top: 24px; mask-image: none; }
+  .chat-choices { min-height: 80px; padding-bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat *,
+  .chat-floater {
+    animation: none;
+  }
+}

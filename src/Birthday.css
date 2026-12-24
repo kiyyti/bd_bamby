@@ -1,0 +1,103 @@
+@import url("https://fonts.googleapis.com/css2?family=Kanit:wght@500;800&display=swap");
+
+.birthday {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  background: #06030d;
+  font-family: "Kanit", "Thonburi", sans-serif;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+.birthday canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bd-digit {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  font-size: min(52vw, 46vh);
+  font-weight: 800;
+  line-height: 1;
+  color: #ffa3d1;
+  text-shadow: 0 0 0.05em #ff5fae, 0 0 0.16em #ff2f92, 0 0 0.4em rgb(255 47 146 / 0.7);
+}
+
+.bd-digit:nth-of-type(2) {
+  color: #d9b0ff;
+  text-shadow: 0 0 0.05em #b56cff, 0 0 0.16em #8f35ff, 0 0 0.4em rgb(143 53 255 / 0.75);
+}
+
+.bd-digit:nth-of-type(3) {
+  color: #ffc27a;
+  text-shadow: 0 0 0.05em #ff9a3c, 0 0 0.16em #ff6a00, 0 0 0.4em rgb(255 106 0 / 0.75);
+}
+
+.bd-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: min(5vh, 34px);
+  visibility: hidden;
+  background: radial-gradient(ellipse at center, var(--in) 0%, var(--mid) 42%, var(--out) 78%, #07030f 125%);
+}
+
+.bd-card:nth-of-type(1) { --in: #1fd6b4; --mid: #0a9aa6; --out: #0b3f86; }
+.bd-card:nth-of-type(2) { --in: #ffa62b; --mid: #fb5a17; --out: #a81f16; }
+.bd-card:nth-of-type(3) { --in: #7a1cff; --mid: #4a16e8; --out: #1a1192; }
+.bd-card:nth-of-type(4) { --in: #ff35b8; --mid: #f0148a; --out: #6d13c9; }
+
+.bd-word {
+  margin: 0;
+  max-width: 94vw;
+  font-size: min(27vw, 36vh, calc(82vw / (var(--n) * 0.72)));
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: pre;
+  text-shadow: 0 0 0.25em rgb(255 255 255 / 0.45);
+}
+
+/* เผื่อที่ให้สระบนและวรรณยุกต์ไทย */
+.bd-card:last-of-type .bd-word {
+  line-height: 1.6;
+}
+
+.bd-letter {
+  display: inline-block;
+  margin: 0 0.02em;
+}
+
+.bd-line {
+  width: min(26vw, 190px);
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.75);
+}
+
+.bd-final {
+  margin: 0;
+  font-size: clamp(20px, 3.4vw, 36px);
+  font-weight: 500;
+  line-height: 1.4;
+  visibility: hidden;
+}
+
+.bd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

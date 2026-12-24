@@ -1,0 +1,122 @@
+.countdown {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: auto;
+  /* ขอบลายซองจดหมายอากาศ */
+  background: repeating-linear-gradient(
+    -45deg,
+    #e2483d 0 26px,
+    #fff4e0 26px 46px,
+    #2c3a78 46px 72px,
+    #fff4e0 72px 92px
+  );
+  padding: clamp(12px, 2vw, 20px);
+  box-sizing: border-box;
+  display: grid;
+  font-family: "Mali", "Thonburi", sans-serif;
+  letter-spacing: 0;
+}
+
+.letter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(84px, 13vh, 120px) 20px 32px;
+  background: #fff4e0;
+  text-align: center;
+}
+
+.postmark {
+  position: absolute;
+  top: clamp(14px, 3vh, 34px);
+  right: clamp(12px, 4vw, 56px);
+  width: clamp(130px, 17vw, 200px);
+  rotate: 8deg;
+  color: #2c3a78;
+  opacity: 0.6;
+}
+
+.postmark text {
+  fill: currentColor;
+  font-weight: 600;
+}
+
+.cd-title {
+  max-width: 22em;
+  margin: 0;
+  font: 600 clamp(28px, 5vw, 52px) / 1.5 "Mali", "Thonburi", sans-serif;
+  letter-spacing: 0;
+  text-wrap: balance;
+  color: #1f2a5c;
+}
+
+.cd-phrase,
+.cd-word {
+  display: inline-block;
+}
+
+.cd-note {
+  margin: 8px 0 clamp(24px, 5vh, 44px);
+  font-size: clamp(18px, 2.2vw, 22px);
+  line-height: 1.6;
+  color: #55507a;
+}
+
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(4, clamp(130px, 17vw, 190px));
+  gap: clamp(12px, 2vw, 26px);
+}
+
+.stamp {
+  filter: drop-shadow(0 4px 5px rgb(31 42 92 / 0.28));
+}
+
+.stamp:nth-child(odd) { rotate: -2deg; }
+.stamp:nth-child(even) { rotate: 2deg; }
+
+/* ขอบฟันแสตมป์ */
+.stamp-paper {
+  --r: 7px;
+  padding: calc(var(--r) * 2);
+  background: #fff;
+  mask:
+    radial-gradient(50% 50%, #0000 66%, #000 67%) round var(--r) var(--r) / calc(var(--r) * 2) calc(var(--r) * 2),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - var(--r) * 2.1) calc(100% - var(--r) * 2.1);
+}
+
+.stamp-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 5 / 6;
+  color: #fff;
+  background: #e2483d;
+}
+
+.stamp:nth-child(2) .stamp-face { background: #2c3a78; }
+.stamp:nth-child(3) .stamp-face { background: #1f726d; }
+.stamp:nth-child(4) .stamp-face { background: #f6b93b; color: #1f2a5c; }
+
+.stamp-face strong {
+  font-size: clamp(54px, 7.4vw, 86px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.stamp-face span {
+  font-size: clamp(17px, 1.8vw, 21px);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .stamps {
+    grid-template-columns: repeat(2, min(37vw, 150px));
+    gap: 16px;
+  }
+}

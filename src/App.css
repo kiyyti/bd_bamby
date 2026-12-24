@@ -1,0 +1,219 @@
+@import url("https://fonts.googleapis.com/css2?family=Mali:wght@600&display=swap");
+
+.scene {
+  --ground: 31%; /* ความสูงของถนนจากขอบล่าง */
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#131a45 0%, #34408a 32%, #a6638f 52%, #f0a17c 66%);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.moon {
+  position: absolute;
+  top: 9%;
+  right: 13%;
+  width: clamp(54px, 9vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff1cc;
+  box-shadow: 0 0 70px 14px rgb(255 241 204 / 0.35);
+}
+
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.hills {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--ground) - 1px);
+  width: 100%;
+  height: 34%;
+}
+
+.road {
+  position: absolute;
+  inset: calc(100% - var(--ground)) 0 0;
+  background: linear-gradient(#3d4170 0 5px, #2a2e57 5px);
+}
+
+.road::after {
+  content: "";
+  position: absolute;
+  top: 36%;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #f3d9a0 0 44px, transparent 44px 88px);
+  opacity: 0.5;
+}
+
+/* ทุกอย่างที่ยืนบนถนนอยู่ในนี้ */
+.stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--ground) - 5%);
+}
+
+.truck {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(60vw, 440px);
+  overflow: visible;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gift {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(42vw, 210px);
+  padding: 0;
+  border: 0;
+  background: none;
+  transform-origin: 50% 100%;
+  visibility: hidden;
+  cursor: pointer;
+}
+
+.gift:disabled {
+  cursor: default;
+}
+
+.gift:focus-visible {
+  outline: 3px solid #fff1cc;
+  outline-offset: 10px;
+  border-radius: 12px;
+}
+
+.gift-squash,
+.gift-art {
+  display: block;
+  width: 100%;
+  transform-origin: 50% 100%;
+}
+
+.gift-art {
+  overflow: visible;
+}
+
+.gift-shadow {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  width: min(42vw, 210px);
+  height: 14px;
+  border-radius: 50%;
+  background: rgb(11 18 48 / 0.5);
+  visibility: hidden;
+}
+
+.puff {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #d9d6ea;
+  visibility: hidden;
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--ground) - 12%);
+  width: min(120vw, 620px);
+  aspect-ratio: 1;
+  translate: -50% 28%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 217 138 / 0.55), rgb(255 217 138 / 0) 66%);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--ground) - 20%);
+  margin: 0;
+  text-align: center;
+  font: 600 clamp(20px, 3vw, 26px) / 1.6 "Mali", "Thonburi", sans-serif;
+  color: #fff4e0;
+  visibility: hidden;
+}
+
+.intro {
+  position: absolute;
+  top: 20%;
+  left: 0;
+  right: 0;
+  padding: 0 24px;
+  text-align: center;
+  font-family: "Mali", "Thonburi", sans-serif;
+}
+
+.intro h1 {
+  margin: 0 0 24px;
+  font: 600 clamp(30px, 6vw, 52px) / 1.5 "Mali", "Thonburi", sans-serif;
+  letter-spacing: 0;
+  color: #fff4e0;
+}
+
+.intro button {
+  min-height: 56px;
+  padding: 10px 34px;
+  border: 0;
+  border-radius: 14px;
+  background: #e2483d;
+  box-shadow: 0 6px 0 #9e2b25;
+  font: 600 22px / 1.6 "Mali", "Thonburi", sans-serif;
+  color: #fff;
+  cursor: pointer;
+}
+
+.intro button:active {
+  translate: 0 4px;
+  box-shadow: 0 2px 0 #9e2b25;
+}
+
+.mute {
+  position: absolute;
+  z-index: 10;
+  top: 16px;
+  left: 16px;
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(11 18 48 / 0.5);
+  color: #fff4e0;
+  cursor: pointer;
+}
+
+.intro button:focus-visible,
+.mute:focus-visible {
+  outline: 3px solid #fff1cc;
+  outline-offset: 4px;
+}
+
+@media (orientation: portrait) {
+  .scene {
+    --ground: 40%;
+  }
+
+  .road::after {
+    top: 70%;
+  }
+}
