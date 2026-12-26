@@ -5,7 +5,13 @@ export const NAME = "Bamby";
 
 // true  = เปิดเว็บมาเจอหน้านับวันก่อน พอถึงเวลารถไปรษณีย์จึงมาส่งของ
 // false = เปิดเว็บมาเจอรถไปรษณีย์เลย
-export const SHOW_DAY_COUNTDOWN = true;
+// ตอนนี้: ในเครื่อง (npm run dev) ปิดไว้ ส่วนเว็บจริงบน Vercel ยังเปิดอยู่
+export const SHOW_DAY_COUNTDOWN = !import.meta.env.DEV;
+
+// เพลงคลอ: ลากไฟล์เพลงใส่โฟลเดอร์ src/music (ใช้ไฟล์แรกที่เจอ)
+// MUSIC_FROM = เริ่มเพลงที่ฉากไหน  "truck" = ตั้งแต่กดรับพัสดุ, "box" = ตอนกดกล่องของขวัญ, "chat", "birthday" = ตอน 3 2 1, "universe" = ตอนกล้องถ่ายรูป
+export const MUSIC_FROM = "box";
+export const MUSIC_VOLUME = 0.4; // 0 = เงียบ, 1 = ดังสุด
 
 // เวลาที่จะให้เปิดได้ (เวลาไทย)
 export const COUNTDOWN_TO = "2026-12-28T00:00:00+07:00";

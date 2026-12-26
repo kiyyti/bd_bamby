@@ -1,0 +1,154 @@
+@import url("https://fonts.googleapis.com/css2?family=Charmonman:wght@700&display=swap");
+
+.lt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr); /* กระดาษไม่สูงเกินจอ จดหมายยาวจะเลื่อนในกระดาษแทน */
+  place-items: center;
+  padding: clamp(118px, 17vh, 190px) 16px clamp(16px, 3vh, 30px);
+  box-sizing: border-box;
+}
+
+/* ขอบลายซองจดหมายอากาศ เข้าชุดกับหน้านับถอยหลัง */
+.lt-paper {
+  display: flex;
+  width: min(100%, 700px);
+  max-height: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: repeating-linear-gradient(-45deg, #e2483d 0 16px, #fff4e0 16px 28px, #2c3a78 28px 44px, #fff4e0 44px 56px);
+  box-shadow: 0 18px 50px rgb(5 2 8 / 0.7), 0 0 60px rgb(255 111 174 / 0.28);
+}
+
+.lt-scroll {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(14px, 2.4vh, 26px) clamp(20px, 5vw, 48px) clamp(16px, 2.4vh, 26px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: #fffaf0;
+  color: #1f2a5c;
+  text-align: left;
+  touch-action: pan-y;
+}
+
+.lt-scroll header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: -14px;
+}
+
+.lt-date {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #6a648c;
+}
+
+.lt-stamp {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 56px;
+  border: 4px dotted #fffaf0;
+  outline: 1px solid rgb(31 42 92 / 0.12);
+  background: #e2483d;
+  rotate: 4deg;
+}
+
+.lt-stamp svg {
+  width: 26px;
+}
+
+.lt-line {
+  margin: 0 0 clamp(6px, 1.2vh, 12px);
+  font-size: clamp(19px, 1.9vw, 23px);
+  font-weight: 600;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.lt-key {
+  position: relative;
+  visibility: hidden;
+}
+
+.lt-key.lt-on {
+  visibility: visible;
+}
+
+/* เคอร์เซอร์ตามหลังตัวที่เพิ่งพิมพ์ */
+.lt-now::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 3px);
+  bottom: 0.18em;
+  width: 2px;
+  height: 1.05em;
+  background: #c2305f;
+  animation: lt-blink 0.8s steps(2, jump-none) infinite;
+}
+
+@keyframes lt-blink {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.lt-scroll header + .lt-line {
+  font-size: clamp(25px, 2.7vw, 34px);
+  color: #c2305f;
+}
+
+.lt-end {
+  width: fit-content;
+  margin: clamp(4px, 1vh, 10px) 0 0;
+  font-size: clamp(25px, 2.6vw, 32px);
+  font-weight: 600;
+  line-height: 1.5;
+  color: #c2305f;
+}
+
+.lt-scroll footer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  margin: clamp(-26px, -2vh, -8px) 4% 0 auto;
+}
+
+.lt-from {
+  align-self: flex-start;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #6a648c;
+}
+
+.lt-sign {
+  padding: 0 0.12em;
+  font: 700 clamp(48px, 5.4vw, 68px) / 1.35 "Charmonman", "Mali", cursive;
+  white-space: nowrap;
+  color: #22348f;
+  rotate: -4deg;
+}
+
+.lt-flourish {
+  width: 120%;
+  max-width: 260px;
+  margin-top: -10px;
+  overflow: visible;
+  visibility: hidden;
+}
+
+.lt-flourish path {
+  fill: none;
+  stroke: #22348f;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}

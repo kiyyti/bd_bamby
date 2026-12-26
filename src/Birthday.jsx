@@ -9,6 +9,7 @@ import "./Birthday.css";
 const COUNT = ["3", "2", "1"];
 const WORDS = ["HAPPY", "BIRTHDAY", "TO", NAME]; // คำสุดท้ายจะค้างไว้เป็นหน้าจบ
 const FINAL_TEXT = "HAPPY BIRTHDAY TO"; // ตัวเล็กเหนือชื่อในหน้าจบ
+const NEXT_TEXT = "ยังไม่หมดนะ";
 const WORD_TIME = 1.15; // แต่ละคำอยู่กี่วินาที
 // ----------------------------------------
 
@@ -20,7 +21,7 @@ const toLetters = (text) =>
     ? [...new Intl.Segmenter("th", { granularity: "grapheme" }).segment(text)].map((s) => s.segment)
     : [text];
 
-export default function Birthday({ origin, play, onEntered }) {
+export default function Birthday({ origin, onEntered, onDone }) {
   const root = useRef(null);
   const canvas = useRef(null);
 
@@ -31,9 +32,8 @@ export default function Birthday({ origin, play, onEntered }) {
       const lastCard = cards[cards.length - 1];
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        gsap.set([lastCard, q(".bd-final")], { autoAlpha: 1 });
+        gsap.set([lastCard, q(".bd-final"), q(".bd-next")], { autoAlpha: 1 });
         gsap.from(root.current, { autoAlpha: 0, duration: 0.8, onComplete: onEntered });
-        play("sparkle");
         return;
       }
 
@@ -55,8 +55,7 @@ export default function Birthday({ origin, play, onEntered }) {
       // 2) 3 2 1 ดาวพุ่งทุกครั้งที่เลขเปลี่ยน
       q(".bd-digit").forEach((digit, i) => {
         const t = 1.2 + i;
-        tl.call(play, ["count", 1 + i * 0.12], t)
-          .fromTo(fx, { speed: 1.5, tail: 0.2 }, { speed: 0.1, tail: 0.1, duration: 0.95, ease: "power2.out", immediateRender: false }, t)
+        tl.fromTo(fx, { speed: 1.5, tail: 0.2 }, { speed: 0.1, tail: 0.1, duration: 0.95, ease: "power2.out", immediateRender: false }, t)
           .fromTo(
             digit,
             { scale: 0.2, rotation: i % 2 ? 14 : -14, autoAlpha: 0 },
@@ -68,8 +67,7 @@ export default function Birthday({ origin, play, onEntered }) {
 
       // 3) ดาวหมุนวนเป็นเกลียว ลูกแสงโตขึ้นจนระเบิด
       const warp = 1.2 + COUNT.length;
-      tl.call(play, ["riser", 2], warp)
-        .to(fx, { speed: 1.25, twist: 2.4, tail: 0.34, duration: 1.7, ease: "power2.in" }, warp)
+      tl.to(fx, { speed: 1.25, twist: 2.4, tail: 0.34, duration: 1.7, ease: "power2.in" }, warp)
         .to(fx, { orb: 1, duration: 1.7, ease: "power2.in" }, warp)
         .to(fx, { orb: 7, duration: 0.35, ease: "power3.in" }, warp + 1.7);
 
@@ -78,8 +76,7 @@ export default function Birthday({ origin, play, onEntered }) {
       cards.forEach((card, i) => {
         const t = words + i * WORD_TIME;
         const c = gsap.utils.selector(card);
-        tl.call(play, ["stab", i], t)
-          .set(card, { autoAlpha: 1 }, t)
+        tl.set(card, { autoAlpha: 1 }, t)
           .fromTo(
             card,
             { clipPath: "circle(0% at 50% 50%)" },
@@ -99,10 +96,10 @@ export default function Birthday({ origin, play, onEntered }) {
 
       // 5) หน้าจบ: ชื่อค้างไว้ พร้อมพลุ
       const end = words + (cards.length - 1) * WORD_TIME;
-      tl.fromTo(".bd-final", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out" }, end + 0.9)
-        .call(play, ["sparkle"], end + 0.9);
+      tl.fromTo(".bd-final", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out" }, end + 0.9);
+      tl.fromTo(".bd-next", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "back.out(2)" }, end + 4.5);
       for (let i = 0; i < 9; i++) {
-        tl.call(firework, [play], end + 0.55 + i * 0.6);
+        tl.call(firework, null, end + 0.55 + i * 0.6);
       }
 
       return stopStars;
@@ -134,13 +131,14 @@ export default function Birthday({ origin, play, onEntered }) {
         );
       })}
 
+      <button type="button" className="bd-next" onClick={onDone}>{NEXT_TEXT}</button>
+
       <h1 className="bd-sr">{`${FINAL_TEXT} ${NAME}`}</h1>
     </section>
   );
 }
 
-function firework(play) {
-  play("firework");
+function firework() {
   confetti({
     particleCount: 80,
     spread: 360,

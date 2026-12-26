@@ -1,0 +1,51 @@
+.gd {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.gd canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gd-ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(5vh, 26px) 20px max(3vh, 20px);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.gd-title {
+  margin: 0;
+  font: 600 clamp(25px, 3.4vw, 44px) / 1.5 "Mali", "Thonburi", sans-serif;
+  letter-spacing: 0;
+  color: #fff8ec;
+  text-shadow: 0 2px 18px rgb(40 6 60 / 0.9), 0 0 34px rgb(255 143 180 / 0.6);
+}
+
+.gd-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.gd-hint {
+  margin: 0;
+  padding: 2px 16px;
+  border-radius: 16px;
+  background: rgb(10 4 20 / 0.62);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+}

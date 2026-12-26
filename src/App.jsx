@@ -1,11 +1,13 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import confetti from "canvas-confetti";
 import Birthday from "./Birthday";
 import Chat from "./Chat";
 import Countdown from "./Countdown";
-import { COUNTDOWN_TO, NAME, SHOW_DAY_COUNTDOWN } from "./config";
+import { COUNTDOWN_TO, MUSIC_FROM, NAME, SHOW_DAY_COUNTDOWN } from "./config";
+import Universe from "./Universe";
+import { SIGNATURE } from "./letter";
 import { startAudio } from "./sound/sound.js";
 import "./App.css";
 
@@ -20,7 +22,7 @@ const START_DELAY = 0.6; // รอกี่วินาทีก่อนรถ�
 // ----------------------------------------
 
 // ทางลัดตอนพัฒนา (ใช้ไม่ได้บนเว็บจริง)
-// ?scene=truck, ?scene=chat, ?scene=birthday = ข้ามไปฉากนั้นเลย
+// ?scene=truck, chat, birthday, photos, cake, flowers, letter = ข้ามไปฉากนั้นเลย
 // ?test=15 = ดูหน้านับวันแบบเหลือ 15 วินาที
 const devParams = new URLSearchParams(import.meta.env.DEV ? window.location.search : "");
 
@@ -39,9 +41,8 @@ export default function App() {
   const [started, setStarted] = useState(false);
   const idleTl = useRef(null);
   const [ready, setReady] = useState(false);
-  const [muted, setMuted] = useState(false);
   const [origin, setOrigin] = useState(null); // จุดกลางกล่องที่ฉากถัดไปขยายออกมา
-  const [page, setPage] = useState(() => (startWithCountdown() ? "countdown" : null)); // null = ฉากรถ, "countdown", "chat", "birthday"
+  const [page, setPage] = useState(() => (startWithCountdown() ? "countdown" : null)); // null = ฉากรถ, "countdown", "chat", "birthday", "universe"
   const [under, setUnder] = useState(null); // ฉากก่อนหน้า ค้างไว้ข้างใต้จนฉากใหม่ขยายเต็มจอ
 
   const goTo = (next, point) => {
@@ -214,23 +215,27 @@ export default function App() {
     sfx.current ??= startAudio();
   };
 
+  // เริ่มเพลงคลอเมื่อถึงฉากที่ตั้งไว้ใน config.js
+  const scenes = ["truck", "box", "chat", "birthday", "universe"];
+  const reached = scenes.indexOf(page ?? (started ? "truck" : ""));
+  useEffect(() => {
+    if (reached >= Math.max(0, scenes.indexOf(MUSIC_FROM))) sfx.current?.startMusic();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reached]);
+
   const handleStart = () => {
     wakeAudio();
     document.fonts?.load("800 100px Kanit", `321HAPPY${NAME}`); // โหลดฟอนต์ฉากวันเกิดรอไว้
-    if (["chat", "birthday"].includes(devParams.get("scene"))) {
-      goTo(devParams.get("scene"), center());
-      return;
-    }
+    document.fonts?.load("700 80px Charmonman", SIGNATURE); // ฟอนต์ลายเซ็น
+    const jump = devParams.get("scene");
+    if (["chat", "birthday"].includes(jump)) return goTo(jump, center());
+    if (["photos", "cake", "flowers", "letter"].includes(jump)) return goTo("universe", center());
     setStarted(true);
-  };
-
-  const toggleMute = () => {
-    play("setMuted", !muted);
-    setMuted(!muted);
   };
 
   const openGift = () => {
     setReady(false); // กันกดซ้ำ
+    if (MUSIC_FROM === "box") sfx.current?.startMusic();
     idleTl.current?.kill();
 
     const box = scene.current.querySelector(".gift").getBoundingClientRect();
@@ -317,28 +322,20 @@ export default function App() {
       {shown("chat") && (
         <Chat origin={origin} play={play} onEntered={clearUnder} onDone={(point) => goTo("birthday", point)} />
       )}
-      {page === "birthday" && <Birthday origin={origin} play={play} onEntered={clearUnder} />}
+      {shown("birthday") && (
+        <Birthday origin={origin} onEntered={clearUnder} onDone={() => goTo("universe", center())} />
+      )}
+      {page === "universe" && (
+        <Universe origin={origin} play={play} onEntered={clearUnder} startAt={devParams.get("scene") ?? "photos"} />
+      )}
 
-      {started || (page && page !== "countdown") ? (
-        <button type="button" className="mute" onClick={toggleMute} aria-label={muted ? "เปิดเสียง" : "ปิดเสียง"}>
-          <SpeakerIcon muted={muted} />
-        </button>
-      ) : (
+      {!started && (page === null || page === "countdown") && (
         <div className="intro" inert={page === "countdown"}>
           <h1>{INTRO_TEXT}</h1>
           <button type="button" onClick={handleStart}>{START_TEXT}</button>
         </div>
       )}
     </main>
-  );
-}
-
-function SpeakerIcon({ muted }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" fill="currentColor" />
-      <path d={muted ? "M17 9.5 L22 14.5 M22 9.5 L17 14.5" : "M16.5 9 Q18.5 12 16.5 15 M19 6.5 Q23 12 19 17.5"} />
-    </svg>
   );
 }
 

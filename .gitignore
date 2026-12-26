@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# รูปต้นฉบับ เก็บไว้ในเครื่องเท่านั้น
+photos-original

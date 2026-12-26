@@ -1,0 +1,123 @@
+.universe {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 60%, #1c0b33 0%, #0a0414 60%, #050208 100%);
+  font-family: "Mali", "Thonburi", sans-serif;
+  letter-spacing: 0;
+  color: #fff;
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.universe > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- เค้ก ---------- */
+.uv-cake-ui {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(76px, 12vh, 110px) 20px max(7vh, 40px);
+  box-sizing: border-box;
+  animation: uv-in 0.8s 2.2s both;
+}
+
+.uv-cake-ui h2 {
+  margin: 0;
+  font: 600 clamp(26px, 4vw, 40px) / 1.5 "Mali", "Thonburi", sans-serif;
+  letter-spacing: 0;
+  color: #fff;
+  text-shadow: 0 0 18px rgb(255 111 174 / 0.8);
+}
+
+.uv-blow {
+  position: relative;
+  overflow: hidden;
+  width: min(80vw, 340px);
+  min-height: 66px;
+  border: 2px solid #7ff0e0;
+  border-radius: 33px;
+  background: rgb(127 240 224 / 0.1);
+  box-shadow: 0 0 22px rgb(127 240 224 / 0.45);
+  font: 600 20px / 1.6 "Mali", "Thonburi", sans-serif;
+  color: #fff;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: scale 0.15s;
+}
+
+.uv-blow-mic {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  cursor: default;
+  animation: uv-in 0.5s both;
+}
+
+.uv-cake-ui .uv-next:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button.uv-blow:active {
+  scale: 1.05;
+}
+
+.uv-blow-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #1f8f86, #37c7b8);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.uv-blow-text {
+  position: relative;
+}
+
+/* ---------- ปุ่มกับ animation ที่ใช้ร่วมกัน ---------- */
+.uv-next {
+  min-height: 52px;
+  padding: 8px 32px;
+  border: 0;
+  border-radius: 26px;
+  background: #ff3d8b;
+  box-shadow: 0 0 26px rgb(255 61 139 / 0.7);
+  font: 600 20px / 1.6 "Mali", "Thonburi", sans-serif;
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+@keyframes uv-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes uv-zoom {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+.universe button:focus-visible {
+  outline: 3px solid #fff1cc;
+  outline-offset: 4px;
+}
+
+@media (max-height: 500px) {
+  .uv-cake-ui { padding: 14px 20px 14px; }
+  .uv-blow { min-height: 52px; }
+}
